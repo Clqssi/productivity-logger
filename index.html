@@ -5,13 +5,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
 <meta name="description" content="Daily routine, prayers, sleep, gym, gaming, and CSCA study tracker">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Daily Hub">
-<meta name="theme-color" content="#2c7a43">
-<link id="pwa-manifest" rel="manifest">
-
 <style>
 :root{--bg:#2c7a43;--frame:linear-gradient(158deg,#c9ecbd 0%,#8acd82 40%,#4a9d5a 100%);--glass:rgba(255,255,255,.88);--glassb:#fff;--edge:rgba(255,255,255,.95);--card:rgba(255,255,255,.88);--card2:#eaf4e7;--tx:#0d1a10;--mu:#42584a;--bd:rgba(18,58,30,.17);--gold:#2a8a44;--onGold:#fff;--ac:#a3c6a8;--ok:#2a8a44;--bad:#b73f35;--m:#2a8a44;--p:#d2761f;--lime:#d4f36b;--mist:rgba(42,138,68,.16);--sand:rgba(18,58,30,.34);--dk:#14201a;--dkt:#f1f7ef;--sh1:rgba(14,58,28,.3);--sh2:#fff;--tick:%23fff;--hl:rgba(255,255,255,.4);--gA:linear-gradient(180deg,#58c46f,#1d7a3a);--gD:linear-gradient(180deg,#3d4842,#0f1511);--gP:linear-gradient(180deg,#f3a653,#c0600d);--onA:#fff;--onD:#fff;--sd:inset 0 1px 0 rgba(255,255,255,.95),0 2px 4px rgba(16,56,28,.1),0 14px 28px rgba(16,56,28,.2),0 36px 70px -18px rgba(10,48,24,.45);--disc:radial-gradient(circle at 32% 24%,#fff,#d9edd4);--body:"Outfit","Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#040a06;--frame:linear-gradient(158deg,#21432d 0%,#152c1f 50%,#0c1b13 100%);--glass:rgba(255,255,255,.075);--glassb:rgba(255,255,255,.13);--edge:rgba(255,255,255,.15);--card:rgba(255,255,255,.075);--card2:rgba(255,255,255,.1);--tx:#edf7ed;--mu:#a2bba6;--bd:rgba(255,255,255,.15);--gold:#5fd17a;--onGold:#04230d;--ac:#3f6a4b;--ok:#5fd17a;--bad:#ff8f80;--m:#5fd17a;--p:#ffab5c;--mist:rgba(95,209,122,.22);--sand:rgba(255,255,255,.3);--dk:#030705;--dkt:#edf7ed;--sh1:rgba(0,0,0,.6);--sh2:rgba(255,255,255,.05);--hl:rgba(255,255,255,.07);--gA:linear-gradient(180deg,#86ee9b,#2fa853);--gD:linear-gradient(180deg,#f4fbf4,#a6c2ab);--gP:linear-gradient(180deg,#ffbd77,#e0832c);--onA:#04230d;--onD:#06200b;--sd:inset 0 1px 0 rgba(255,255,255,.1),0 2px 4px rgba(0,0,0,.4),0 18px 36px rgba(0,0,0,.45),0 40px 80px -20px rgba(0,0,0,.7);--disc:radial-gradient(circle at 32% 24%,#2c5139,#10241a);color-scheme:dark}}
@@ -130,51 +123,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media (min-width:900px){.v.on{column-count:2;column-gap:18px}#v-today.on,#v-review.on{column-count:1}.v.on>.c{break-inside:avoid}}
 @media (max-width:380px){.hr{grid-template-columns:78px repeat(7,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* Login Gate & Role Badge */
-.auth-gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(1000px 560px at 8% -10%,var(--hl),transparent 62%),radial-gradient(900px 600px at 100% 100%,rgba(0,40,15,.55),transparent 60%),var(--bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.auth-gate.hide{display:none}
-.auth-card{width:100%;max-width:410px;padding:32px 28px;border-radius:36px;background:var(--frame);border:1px solid var(--edge);box-shadow:0 40px 90px rgba(4,30,12,.6),inset 0 1px 0 var(--edge);text-align:center}
-.auth-inner{background:var(--glass);border:1px solid var(--edge);border-radius:26px;padding:24px 20px;box-shadow:var(--sd)}
-.auth-logo{display:inline-block;font-weight:600;font-size:20px;padding:7px 20px;border-radius:99px;background:var(--glassb);box-shadow:0 6px 14px rgba(16,56,28,.16),inset 0 1px 0 #fff;color:var(--tx);margin-bottom:14px}
-.auth-card h1{font:300 32px/1.1 var(--body);letter-spacing:-.03em;margin-bottom:6px}
-.auth-form{display:flex;flex-direction:column;gap:12px;margin-top:18px}
-.auth-form input{text-align:center;font-size:16px;padding:12px 16px;border-radius:99px;background:var(--glassb)}
-.auth-form button{padding:12px 20px;font-size:15px;width:100%}
-.role-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:99px;font-size:12px;font-weight:600;background:var(--glassb);border:1px solid var(--bd);color:var(--tx);box-shadow:0 3px 8px rgba(16,56,28,.1)}
-.role-pill.obs{background:rgba(210,118,31,.16);border-color:rgba(210,118,31,.4);color:var(--bad)}
-.role-pill.own{background:var(--mist);border-color:rgba(42,138,68,.35);color:var(--ok)}
-.obs-banner{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;margin-bottom:16px;border-radius:20px;background:rgba(210,118,31,.14);border:1px solid rgba(210,118,31,.38);font-size:13px;color:var(--tx)}
-.app.is-obs .obs-banner{display:flex}
-.app.is-obs .edit-only{display:none!important}
-</style></head><body>
-<div class="auth-gate" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
- <div class="auth-card">
-  <div class="auth-inner">
-   <div class="auth-logo">Daily Hub</div>
-   <h1 id="auth-title">Welcome back</h1>
-   <div class="sub">Enter your username to continue.<br><b>dwd</b> unlocks full edit &amp; logging access; any other name opens in read-only observer mode.</div>
-   <form class="auth-form" id="auth-form">
-    <input id="auth-user" type="text" placeholder="Enter username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-    <button type="submit">Enter Daily Hub</button>
-   </form>
-   <div class="sub" id="auth-err" style="color:var(--bad);margin-top:8px"></div>
-  </div>
- </div>
-</div>
-<div class="app" id="app-root">
-<header class="top">
- <div class="logo">Daily Hub</div>
- <div class="row" style="gap:8px">
-  <span class="role-pill" id="user-badge"></span>
-  <button class="s sm" id="logout-btn" title="Switch user">Switch user</button>
- </div>
- <nav class="pillnav" id="nav"></nav>
-</header>
-<div class="obs-banner" id="obs-banner">
- <span><b>Observer Mode:</b> Viewing as <span id="obs-name"></span>. Editing, logging, and settings are locked.</span>
- <button class="s sm" id="obs-switch">Log in as dwd</button>
-</div>
+</style></head><body><div class="app">
+<header class="top"><div class="logo">Daily Hub</div><nav class="pillnav" id="nav"></nav></header>
 
 <!-- Unified Date Bar -->
 <div class="dbar" id="dbar">
@@ -195,29 +145,29 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="c s4 dk">
    <div class="row sp"><h2 id="rth">Routine</h2><span class="cnt" id="rp"></span></div>
    <div id="rt" class="rtl"></div>
-   <details class="edit-only"><summary>Add routine item</summary><div class="row"><input type="time" id="ri" value="12:00"><input id="rn" placeholder="New item" style="flex:1;min-width:100px"><select id="rw"><option value="all">Every day</option><option value="uni">Uni (Mon-Thu)</option><option value="gym">Gym days</option><option value="wk">Weekends</option></select><button id="ra">Add</button></div></details>
+   <details><summary>Add routine item</summary><div class="row"><input type="time" id="ri" value="12:00"><input id="rn" placeholder="New item" style="flex:1;min-width:100px"><select id="rw"><option value="all">Every day</option><option value="uni">Uni (Mon-Thu)</option><option value="gym">Gym days</option><option value="wk">Weekends</option></select><button id="ra">Add</button></div></details>
   </div>
 
   <!-- First log row: Study, HSK, Ecommerce -->
   <div class="c s4">
    <div class="row sp"><h2>Study log</h2><span class="sub" id="stl"></span></div>
-   <div class="row edit-only"><select id="tp" style="flex:1;min-width:130px"></select><input id="hr" type="number" step="0.25" min="0.25" value="1" style="width:76px"><button id="add">Log</button></div>
+   <div class="row"><select id="tp" style="flex:1;min-width:130px"></select><input id="hr" type="number" step="0.25" min="0.25" value="1" style="width:76px"><button id="add">Log</button></div>
    <div id="lg" style="margin-top:10px"></div>
    <details><summary>Planned topics for today</summary><div id="dtl"></div></details>
   </div>
 
   <div class="c s4">
    <div class="row sp"><h2>Chinese (HSK) log</h2><span class="sub" id="cnw"></span></div>
-   <div class="row edit-only"><input id="cm" type="number" value="30" min="5" style="width:74px" aria-label="Minutes"><span class="sub">min</span><input id="cw" type="number" min="0" placeholder="words" aria-label="Words" style="width:84px"><input id="cl" placeholder="Lesson / note" style="flex:1;min-width:90px"><button id="cb">Log</button></div>
+   <div class="row"><input id="cm" type="number" value="30" min="5" style="width:74px" aria-label="Minutes"><span class="sub">min</span><input id="cw" type="number" min="0" placeholder="words" aria-label="Words" style="width:84px"><input id="cl" placeholder="Lesson / note" style="flex:1;min-width:90px"><button id="cb">Log</button></div>
    <div id="cnl" style="margin-top:10px"></div>
   </div>
 
   <div class="c s4">
    <div class="row sp"><h2>Ecommerce log</h2><span class="sub" id="ecs"></span></div>
    <div class="bar" style="margin-bottom:12px"><i id="ecb" style="width:0"></i></div>
-   <div class="row edit-only"><input id="ecw" placeholder="What did you work on?" style="flex:1 1 100%"><input id="ech" type="number" step="0.25" min="0.25" placeholder="hours" style="width:82px"><input id="ecq" type="number" min="0" placeholder="units" aria-label="Units" style="width:82px"><button id="eca">Log</button></div>
+   <div class="row"><input id="ecw" placeholder="What did you work on?" style="flex:1 1 100%"><input id="ech" type="number" step="0.25" min="0.25" placeholder="hours" style="width:82px"><input id="ecq" type="number" min="0" placeholder="units" aria-label="Units" style="width:82px"><button id="eca">Log</button></div>
    <div id="ecl" style="margin-top:10px"></div>
-   <details class="edit-only"><summary>Daily target</summary><label class="sub">Target (h/day) <input id="ect" type="number" step="0.25" min="0.25" style="width:76px;margin-left:6px"></label></details>
+   <details><summary>Daily target</summary><label class="sub">Target (h/day) <input id="ect" type="number" step="0.25" min="0.25" style="width:76px;margin-left:6px"></label></details>
   </div>
 
   <!-- Second log row: Prayers, Sleep, Daily Gaming Log -->
@@ -235,7 +185,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="c s4">
    <div class="row sp"><h2>Daily gaming log</h2><span class="sub" id="tdgst"></span></div>
    <div class="sub" id="tdgtx" style="margin:6px 0 10px"></div>
-   <div class="row edit-only"><button class="s" id="tdgz">Didn’t game</button><input id="tdgh" type="number" step="0.25" min="0.25" placeholder="hours" style="width:88px"><button class="tdga" id="tdga">I gamed</button></div>
+   <div class="row"><button class="s" id="tdgz">Didn’t game</button><input id="tdgh" type="number" step="0.25" min="0.25" placeholder="hours" style="width:88px"><button id="tdga">I gamed</button></div>
    <div class="wd" id="tdgmwk" style="margin-top:14px"></div>
   </div>
  </div>
@@ -246,18 +196,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="c">
   <div class="row sp"><h2 style="margin:0" id="gqh">Gym session</h2><span class="sub" id="gwc"></span></div>
   <div class="big" style="font-size:26px;margin:8px 0 12px" id="gt"></div>
-  <div class="row edit-only" id="gty"></div>
-  <input class="edit-only" id="gn" placeholder="Optional workout note (e.g. felt strong, PR on bench)" style="width:100%;margin-top:10px">
+  <div class="row" id="gty"></div>
+  <input id="gn" placeholder="Optional workout note (e.g. felt strong, PR on bench)" style="width:100%;margin-top:10px">
   <div class="sub" id="gsm" style="margin-top:8px"></div>
   <div class="wd" id="gwk" style="margin-top:14px"></div>
-  <details class="edit-only"><summary>Gym schedule days</summary><div class="row" id="gdc"></div></details>
+  <details><summary>Gym schedule days</summary><div class="row" id="gdc"></div></details>
  </div>
 
  <div class="c">
   <div class="row sp"><h2 style="margin:0">Gaming rules &amp; streak</h2><span class="sub" id="gst"></span></div>
   <div class="sub" id="gtx" style="margin:8px 0 10px"></div>
   <div class="wd" id="egm" style="margin-top:12px"></div>
-  <details open class="edit-only"><summary>Allowed days &amp; daily cap</summary>
+  <details open><summary>Allowed days &amp; daily cap</summary>
    <div class="sub" style="margin-bottom:6px">Allowed on (tap to toggle)</div>
    <div class="row" id="gc" style="margin-bottom:10px"></div>
    <label class="sub">Daily cap (h) <input id="gp" type="number" step="0.5" min="0.5" style="width:74px;margin-left:6px"></label>
@@ -270,7 +220,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="c" id="today"></div>
  <div class="c">
   <div class="row sp"><h2 style="margin:0">Mock tests</h2><span class="sub" id="mkm"></span></div>
-  <div class="row edit-only" style="margin-top:8px"><input id="mm" type="number" min="0" max="100" placeholder="Maths %" style="width:88px"><input id="mp" type="number" min="0" max="100" placeholder="Phys %" style="width:88px"><input id="mn" placeholder="Paper / note" style="flex:1;min-width:100px"><button id="mb">Log</button></div>
+  <div class="row" style="margin-top:8px"><input id="mm" type="number" min="0" max="100" placeholder="Maths %" style="width:88px"><input id="mp" type="number" min="0" max="100" placeholder="Phys %" style="width:88px"><input id="mn" placeholder="Paper / note" style="flex:1;min-width:100px"><button id="mb">Log</button></div>
   <div id="mkl" style="margin-top:10px"></div>
  </div>
  <div class="c">
@@ -280,8 +230,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="c"><h2>Syllabus progress</h2><div id="pg"></div></div>
  <div class="c"><h2>Upcoming 7-day plan</h2><div id="pl"></div></div>
  <div class="c"><h2>Topics &amp; syllabus hours</h2><div class="sub" style="margin-bottom:6px">Edit hours to match your target syllabus.</div><div id="tl"></div>
-  <div class="row edit-only" style="margin-top:10px"><input id="nn" placeholder="New topic" style="flex:1;min-width:120px"><select id="ns"><option value="M">Maths</option><option value="P">Physics</option></select><input id="nh" type="number" value="5" style="width:70px"><button id="na">Add</button></div></div>
- <div class="c edit-only"><h2>Exam &amp; pace settings</h2><div class="row"><label class="sub">Exam date <input id="ex" type="date"></label><label class="sub">Revision days <input id="bf" type="number" min="0" max="14" style="width:64px"></label><label class="sub">Max h/day <input id="cp" type="number" min="1" max="12" step="0.5" style="width:64px"></label></div></div>
+  <div class="row" style="margin-top:10px"><input id="nn" placeholder="New topic" style="flex:1;min-width:120px"><select id="ns"><option value="M">Maths</option><option value="P">Physics</option></select><input id="nh" type="number" value="5" style="width:70px"><button id="na">Add</button></div></div>
+ <div class="c"><h2>Exam &amp; pace settings</h2><div class="row"><label class="sub">Exam date <input id="ex" type="date"></label><label class="sub">Revision days <input id="bf" type="number" min="0" max="14" style="width:64px"></label><label class="sub">Max h/day <input id="cp" type="number" min="1" max="12" step="0.5" style="width:64px"></label></div></div>
 </div>
 
 <!-- TAB 5: REVIEW -->
@@ -302,80 +252,16 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="c"><h2>Workouts this week</h2><div id="rwo"></div></div>
  <div class="c"><h2>Ecommerce this week</h2><div id="rec"></div></div>
  <div class="c"><div class="row sp"><h2>Monthly consistency</h2><div class="row"><button class="s sm" id="cp1">‹</button><span class="sub" id="cml"></span><button class="s sm" id="cn2">›</button></div></div><div class="wd" id="cal" style="margin-top:8px"></div><div class="sub" style="margin-top:8px">Darker green means more of that day was completed. Tap any past day to open its logs.</div></div>
- <div class="c edit-only"><h2>Firebase cloud sync &amp; backup</h2><div class="sub" id="sy" style="margin-bottom:12px"></div>
-  <div id="sy-cfg">
-   <details id="fb-cfg-det"><summary>1. Firebase project config</summary>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">
-     <textarea id="fb-cfg-in" placeholder='Paste your firebaseConfig JSON or snippet here (apiKey, authDomain, projectId...)' style="width:100%;min-height:84px;font-family:monospace;font-size:12px"></textarea>
-     <div class="row"><button class="sm" id="fb-cfg-save">Save config</button><button class="s sm" id="fb-cfg-clear">Clear config</button></div>
-    </div>
-   </details>
-  </div>
-  <div id="sy-off" style="display:none;margin-top:10px">
-   <div class="row"><input id="fb-em" type="email" placeholder="Email" autocomplete="email" style="flex:1;min-width:140px"><input id="fb-pw" type="password" placeholder="Password" autocomplete="current-password" style="flex:1;min-width:130px"><button id="fb-in">Sign in</button><button class="s" id="fb-up">Create account</button></div>
-   <div class="sub" style="margin-top:8px">Sign in with the same email &amp; password on any device to sync automatically in real time.</div>
-  </div>
-  <div id="sy-on" class="row" style="display:none;margin-top:10px"><button id="sys">Sync now</button><button class="s" id="syd">Sign out</button></div>
+ <div class="c"><h2>Cloud sync and backup</h2><div class="sub" id="sy" style="margin-bottom:12px"></div>
+  <div id="sy-off"><div class="row"><input id="syt" type="password" placeholder="GitHub token (gist scope)" autocomplete="off" style="flex:1;min-width:190px"><button id="syc">Connect</button></div>
+   <div class="sub" style="margin-top:8px">Create a classic token at github.com/settings/tokens with only the gist scope. It stays in this browser.</div></div>
+  <div id="sy-on" class="row" style="display:none"><button id="sys">Sync now</button><button class="s" id="syl">Copy setup link</button><button class="s" id="syd">Disconnect</button></div>
   <div class="row" style="margin-top:16px"><button class="s" id="bx">Download backup</button><button class="s" id="bi">Restore from file</button><input type="file" id="bf2" accept=".json,application/json" style="display:none"></div><div class="sub" id="bm" style="margin-top:8px"></div></div>
 </div>
 <div class="sub" style="text-align:center;margin-top:22px">Your data saves automatically. Turn on cloud sync in the Review tab to use it on every device.</div>
 </div>
 <script>
 const $=s=>document.querySelector(s);
-
-// PWA App Manifest setup
-(()=>{
- try{
-  const svgIcon='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#2c7a43"/><circle cx="256" cy="256" r="160" fill="none" stroke="#c9ecbd" stroke-width="28"/><path d="M190 262l46 46 92-104" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const iconUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgIcon);
-  const manifest={name:'Daily Hub',short_name:'Daily Hub',start_url:location.href,display:'standalone',background_color:'#2c7a43',theme_color:'#2c7a43',icons:[{src:iconUrl,sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
-  const blob=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'});
-  $('#pwa-manifest').href=URL.createObjectURL(blob);
- }catch(e){}
-})();
-
-// Username-only Auth & Role State ('dwd' = full edit, anything else = read-only observer)
-const AUTH_KEY='dwdhub_user';
-let curUser=(()=>{try{return localStorage.getItem(AUTH_KEY)||''}catch(e){return''}})();
-const isOwner=()=>curUser.trim().toLowerCase()==='dwd';
-
-function applyAuthUI(){
- const loggedIn=!!curUser.trim();
- $('#auth-gate').classList.toggle('hide',loggedIn);
- const own=isOwner();
- $('#app-root').classList.toggle('is-obs',loggedIn&&!own);
- const badge=$('#user-badge');
- if(loggedIn){
-  badge.className='role-pill '+(own?'own':'obs');
-  badge.textContent=own?('@'+curUser.trim()+' · Editor'):('@'+curUser.trim()+' · Observer');
-  $('#obs-name').textContent=curUser.trim();
- }
- if(!loggedIn){
-  setTimeout(()=>{const inp=$('#auth-user');if(inp)inp.focus()},50);
- }
-}
-
-function loginAs(name){
- const clean=(name||'').trim();
- if(!clean){$('#auth-err').textContent='Please enter a username.';return}
- $('#auth-err').textContent='';
- curUser=clean;
- try{localStorage.setItem(AUTH_KEY,curUser)}catch(e){}
- applyAuthUI();
- render();
-}
-
-function logoutUser(){
- curUser='';
- try{localStorage.removeItem(AUTH_KEY)}catch(e){}
- $('#auth-user').value='';
- applyAuthUI();
-}
-
-$('#auth-form').onsubmit=e=>{e.preventDefault();loginAs($('#auth-user').value)};
-$('#logout-btn').onclick=logoutUser;
-$('#obs-switch').onclick=logoutUser;
-
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const p2=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
@@ -397,154 +283,35 @@ const TABS=['today','extra','study','review'];
 let tab=(h=>{if(h==='gym')return'extra';return TABS.includes(h)?h:'today'})(location.hash.slice(1));
 const K='dwdhub1';
 function load(){try{const v=localStorage.getItem(K);if(v){const o=JSON.parse(v);if(o.v===3)S=Object.assign(fresh(),o)}}catch(e){}}
-const DEFAULT_FB_CONFIG = {
-  apiKey: "AIzaSyBUEXyf0nQ3vWLsgvrDKeRgSu89zXYKNIE",
-  authDomain: "productivity-logger.firebaseapp.com",
-  projectId: "productivity-logger",
-  storageBucket: "productivity-logger.firebasestorage.app",
-  messagingSenderId: "1055074723734",
-  appId: "1:1055074723734:web:5cba48996ea1f8376ddfb7",
-  measurementId: "G-NMW7MV1X65"
-};
-const FB_CFG_KEY = 'dwdhub-fb-cfg';
-let FB_CFG = (()=>{try{return JSON.parse(localStorage.getItem(FB_CFG_KEY)||'null')||DEFAULT_FB_CONFIG}catch(e){return DEFAULT_FB_CONFIG}})();
-let fbMod=null,fbApp=null,fbAuth=null,fbDb=null,fbUser=null,fbUnsub=null,pt=null,syncMsg='';
-
-function parseFbConfig(raw){
- const s=(raw||'').trim();
- if(!s)return null;
- try{return JSON.parse(s)}catch(e){}
- const m=s.match(/\{[\s\S]*\}/);
- if(!m)return null;
- try{
-  const jsonish=m[0].replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g,'$1"$2":').replace(/'/g,'"').replace(/,\s*}/g,'}');
-  return JSON.parse(jsonish);
- }catch(e){return null}
-}
-
+let GS={};try{GS=JSON.parse(localStorage.getItem('dwdhub-gist')||'{}')}catch(e){}
+let pt=null,syncMsg='';
+function save(q){if(q!==true)S.u=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(ref)ref.set({s:JSON.stringify(S)}).catch(()=>{});if(GS.token&&GS.id&&q!==true){clearTimeout(pt);pt=setTimeout(gPull,1500)}}
+const gh=(path,opt)=>fetch('https://api.github.com'+path,Object.assign({headers:{'Authorization':'Bearer '+GS.token,'Accept':'application/vnd.github+json','Content-Type':'application/json'}},opt)).then(r=>{if(!r.ok)throw new Error('GitHub replied '+r.status);return r.json()});
+async function gPush(){try{await gh('/gists/'+GS.id,{method:'PATCH',body:JSON.stringify({files:{'hub.json':{content:JSON.stringify(S)}}})});S.ls=S.u||0;save(true);syncMsg='Last synced at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.'}catch(e){syncMsg='Sync failed: '+e.message+'.'}rSync()}
 function mergeS(a,b){const m=Object.assign(fresh(),b,a);
  ['log','ec','cn','mk','gl'].forEach(k=>{const seen=new Set(),out=[];(a[k]||[]).concat(b[k]||[]).forEach(x=>{const id=String(x.ts);if(!seen.has(id)){seen.add(id);out.push(x)}});m[k]=out});
  m.days=Object.assign({},b.days,a.days);Object.keys(a.days||{}).forEach(d=>{const y=(b.days||{})[d];if(y){const x=a.days[d];m.days[d]=Object.assign({},y,x,{r:Object.assign({},y.r,x.r),n:Object.assign({},y.n,x.n)})}});
  m.gdone=Object.assign({},b.gdone,a.gdone);m.gw=Object.assign({},b.gw,a.gw);
  m.rt=(a.rt||[]).concat((b.rt||[]).filter(i=>!(a.rt||[]).some(j=>j.id===i.id)));return m}
-
-function save(q){
- if(!isOwner())return;
- if(q!==true)S.u=Date.now();
- try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
- if(fbUser&&fbDb&&q!==true){
-  clearTimeout(pt);
-  pt=setTimeout(()=>fbPush(),900);
- }
-}
-
-async function fbPush(){
- if(!fbUser||!fbDb||!fbMod)return;
- try{
-  const docRef=fbMod.doc(fbDb,'users',fbUser.uid,'hub','state');
-  await fbMod.setDoc(docRef,{payload:JSON.stringify(S),updatedAt:S.u||Date.now()},{merge:true});
-  S.ls=S.u||0;
-  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
-  syncMsg='Synced at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.';
- }catch(e){
-  syncMsg='Sync error: '+(e.code||e.message)+'.';
- }
- rSync();
-}
-
-async function fbPull(){
- if(!fbUser||!fbDb||!fbMod)return;
- try{
-  const docRef=fbMod.doc(fbDb,'users',fbUser.uid,'hub','state');
-  const snap=await fbMod.getDoc(docRef);
-  if(!snap.exists()){await fbPush();return}
-  const data=snap.data();
-  const r=data&&data.payload?JSON.parse(data.payload):null;
-  if(!r||r.v!==3){await fbPush();return}
-  const ls=S.ls||0,rc=(r.u||0)>ls,lc=(S.u||0)>ls;
-  if(rc&&lc){S=mergeS(S,r);S.u=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}await fbPush();syncMsg='Merged with cloud.';render();return}
-  if(rc){S=Object.assign(fresh(),r);S.ls=r.u||0;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}syncMsg='Updated from cloud.';render()}
-  else if(lc){await fbPush();return}
-  else syncMsg='Up to date.';
- }catch(e){
-  syncMsg='Sync error: '+(e.code||e.message)+'.';
- }
- rSync();
-}
-
-function attachFbListener(){
- if(fbUnsub){fbUnsub();fbUnsub=null}
- if(!fbUser||!fbDb||!fbMod)return;
- const docRef=fbMod.doc(fbDb,'users',fbUser.uid,'hub','state');
- fbUnsub=fbMod.onSnapshot(docRef,snap=>{
-  if(snap.metadata.hasPendingWrites||!snap.exists())return;
-  const data=snap.data();
-  const r=data&&data.payload?JSON.parse(data.payload):null;
-  if(!r||r.v!==3)return;
-  if((r.u||0)>(S.u||0)){
-   S=Object.assign(fresh(),r);
-   S.ls=r.u||0;
-   try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
-   syncMsg='Live synced at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.';
-   render();
-  }
- },err=>{syncMsg='Listener error: '+(err.code||err.message);rSync()});
-}
-
-async function initFirebase(){
- if(!FB_CFG||!FB_CFG.apiKey||!FB_CFG.projectId){rSync();return}
- try{
-  if(!fbMod){
-   const ver='12.10.0';
-   const [appSdk,authSdk,fsSdk]=await Promise.all([
-    import('https://www.gstatic.com/firebasejs/'+ver+'/firebase-app.js'),
-    import('https://www.gstatic.com/firebasejs/'+ver+'/firebase-auth.js'),
-    import('https://www.gstatic.com/firebasejs/'+ver+'/firebase-firestore.js')
-   ]);
-   fbMod=Object.assign({},appSdk,authSdk,fsSdk);
-  }
-  const appName='dwdhub-'+(FB_CFG.projectId||'default');
-  fbApp=fbMod.getApps().find(a=>a.name===appName)||fbMod.initializeApp(FB_CFG,appName);
-  fbAuth=fbMod.getAuth(fbApp);
-  fbDb=fbMod.getFirestore(fbApp);
-  fbMod.onAuthStateChanged(fbAuth,async user=>{
-   fbUser=user;
-   if(user){
-    syncMsg='Signed in as '+user.email+'.';
-    rSync();
-    await fbPull();
-    attachFbListener();
-   }else{
-    if(fbUnsub){fbUnsub();fbUnsub=null}
-    syncMsg='';
-    rSync();
-   }
-  });
- }catch(e){
-  syncMsg='Firebase init failed: '+e.message;
-  rSync();
- }
-}
-
-function rSync(){
- const hasCfg=!!(FB_CFG&&FB_CFG.apiKey&&FB_CFG.projectId);
- const det=$('#fb-cfg-det');
- if(det&&!hasCfg)det.open=true;
- const inp=$('#fb-cfg-in');
- if(inp&&!inp.value&&FB_CFG)inp.value=JSON.stringify(FB_CFG,null,2);
- $('#sy-off').style.display=(hasCfg&&!fbUser)?'block':'none';
- $('#sy-on').style.display=(hasCfg&&fbUser)?'flex':'none';
- if(!hasCfg){
-  $('#sy').textContent=syncMsg||'Step 1: Paste your Firebase Web App config below to enable Email/Password cloud sync.';
- }else if(fbUser){
-  $('#sy').textContent='Connected ('+fbUser.email+'). '+syncMsg;
- }else{
-  $('#sy').textContent=syncMsg||'Firebase configured. Sign in or create an account to sync across devices.';
- }
-}
+async function gPull(){if(!(GS.token&&GS.id))return;try{const g=await gh('/gists/'+GS.id),f=g.files['hub.json'];let tx=f.content;if(f.truncated)tx=await(await fetch(f.raw_url)).text();const r=JSON.parse(tx);
+ if(r.v!==3){await gPush();return}
+ const ls=S.ls||0,rc=(r.u||0)>ls,lc=(S.u||0)>ls;
+ if(rc&&lc){S=mergeS(S,r);S.u=Date.now();save(true);await gPush();syncMsg='Merged with the cloud. '+syncMsg;render();return}
+ if(rc){S=Object.assign(fresh(),r);S.ls=r.u||0;save(true);syncMsg='Updated from the cloud.';render()}
+ else if(lc){await gPush();return}
+ else syncMsg='Up to date.'}catch(e){syncMsg='Sync failed: '+e.message+'.'}rSync()}
+async function gConnect(tok){GS={token:tok};try{const list=await gh('/gists?per_page=100');let g=list.find(x=>x.description==='dwd-daily-hub-data');
+ if(!g)g=await gh('/gists',{method:'POST',body:JSON.stringify({description:'dwd-daily-hub-data',public:false,files:{'hub.json':{content:JSON.stringify(S)}}})});
+ GS.id=g.id;localStorage.setItem('dwdhub-gist',JSON.stringify(GS));await gPull()}catch(e){GS={};syncMsg='Could not connect: '+e.message+'. Check the token has the gist scope.';rSync()}}
+function rSync(){const on=GS.token&&GS.id;
+ if(ref){$('#sy').textContent='Your data is saved to your account automatically on this page. GitHub sync is for the copy you host on GitHub Pages.';$('#sy-on').style.display='none';$('#sy-off').style.display='none';return}
+ $('#sy').textContent=on?'Cloud sync is on. '+syncMsg:(syncMsg||'Not connected. Paste a GitHub token to sync across devices.');$('#sy-on').style.display=on?'flex':'none';$('#sy-off').style.display=on?'none':'block'}
+async function init(){try{if(!window.claude)return;const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;const id=await us.id();if(!id)return;
+ ref=db.doc('data/users/'+id+'/hub');const sn=await ref.get();
+ const o=sn.exists&&sn.data()&&sn.data().s?JSON.parse(sn.data().s):null;if(o&&o.v===3){S=Object.assign(fresh(),o);try{localStorage.setItem(K,sn.data().s)}catch(e){}render()}else save(true)}catch(e){}}
 
 const D=d=>S.days[d]||{r:{},n:{},w:'',s:''};
-const wr=(d,f)=>{if(!isOwner()){render();return}const o=S.days[d]||(S.days[d]={r:{},n:{},w:'',s:''});f(o);save();render()};
+const wr=(d,f)=>{const o=S.days[d]||(S.days[d]={r:{},n:{},w:'',s:''});f(o);save();render()};
 const done=id=>S.log.reduce((a,l)=>a+(l.t===id?l.h:0),0);
 const hrsOn=d=>S.log.reduce((a,l)=>a+(l.d===d?l.h:0),0);
 const ecOn=d=>S.ec.reduce((a,x)=>a+(x.d===d?x.h:0),0);
@@ -634,7 +401,7 @@ function tmUpd(){const el=$('#tmt');if(!el)return;const r=tmCur(),f=1-r/TL,C=2*M
  el.textContent=p2(Math.floor(r/60))+':'+p2(r%60);$('#tma').style.strokeDasharray=(C*f).toFixed(1)+' '+C.toFixed(1);
  $('#tmk').setAttribute('cx',(60+54*Math.cos(a)).toFixed(2));$('#tmk').setAttribute('cy',(60+54*Math.sin(a)).toFixed(2));
  $('#tmp').textContent=tRunning?'Focusing':'Focus timer';$('#tmm').textContent=tMsg}
-function tmLog(sec){if(isOwner())addLog(tmTopic,sec/3600,ds)}
+function tmLog(sec){addLog(tmTopic,sec/3600,ds)}
 function tmTick(){if(tmCur()<=0){clearInterval(tInt);tRunning=false;tRem=TL;tMsg='Session done. '+Math.round(TL/60)+' min logged.';tmLog(TL);return}tmUpd()}
 function rTimer(){
  const want=(S.tdur||30)*60;if(!tRunning&&TL!==want){TL=want;tRem=want}
@@ -652,44 +419,51 @@ function rTimer(){
 
 function rTodayLogs(){
  const o=D(ds),today=ymd(new Date()),isT=ds===today;
+ // Routine
  $('#rth').textContent=isT?'Today’s routine':'Routine';
  const its=S.rt.filter(i=>applies(i,ds)).sort((a,b)=>sortk(a.t)-sortk(b.t));
- const own=isOwner(),nd=its.filter(i=>o.r[i.id]).length;
+ const nd=its.filter(i=>o.r[i.id]).length;
  $('#rp').textContent=nd+' / '+its.length;
- $('#rt').innerHTML=its.map(i=>'<label class="ck'+(o.r[i.id]?' d':'')+'"><input type="checkbox" data-r="'+i.id+'"'+(o.r[i.id]?' checked':'')+(own?'':' disabled')+'><b>'+i.t+'</b><span style="flex:1">'+esc(i.n)+'</span>'+(own?'<button class="x" aria-label="Remove" data-del="'+i.id+'" title="Remove">×</button>':'')</label>').join('')||'<div class="sub">No items for this day.</div>';
+ $('#rt').innerHTML=its.map(i=>'<label class="ck'+(o.r[i.id]?' d':'')+'"><input type="checkbox" data-r="'+i.id+'"'+(o.r[i.id]?' checked':'')+'><b>'+i.t+'</b><span style="flex:1">'+esc(i.n)+'</span><button class="x" aria-label="Remove" data-del="'+i.id+'" title="Remove">×</button></label>').join('')||'<div class="sub">No items for this day.</div>';
  $('#rt').querySelectorAll('input').forEach(x=>x.onchange=()=>wr(ds,o=>{o.r[x.dataset.r]=x.checked}));
  $('#rt').querySelectorAll('.x').forEach(b=>b.onclick=e=>{e.preventDefault();S.rt=S.rt.filter(i=>i.id!==b.dataset.del);save();render()});
 
+ // Study Log (Row 1 Col 1)
  const dayStudy=S.log.filter(l=>l.d===ds);
  $('#stl').textContent=r1(hrsOn(ds))+' h logged';
  const sel=$('#tp').value;$('#tp').innerHTML=S.topics.map(t=>'<option value="'+t.id+'">'+(t.s==='M'?'Maths: ':'Physics: ')+esc(t.n)+'</option>').join('');if(sel)$('#tp').value=sel;
  const nm=id=>{const t=S.topics.find(x=>x.id===id);return t?t.n:'Removed topic'};
  const showLogs=dayStudy.length?dayStudy.slice().reverse():S.log.slice(-3).reverse();
- $('#lg').innerHTML=(dayStudy.length?'':'<div class="sub" style="margin-bottom:4px">Recent entries:</div>')+showLogs.map(l=>'<div class="pl"><b>'+(l.d===ds?r1(l.h)+' h':fmt(l.d))+'</b><span style="flex:1">'+esc(nm(l.t))+(l.d===ds?'':' · '+r1(l.h)+' h')+'</span>'+(own?'<button class="x" aria-label="Remove" data-ts="'+l.ts+'">×</button>':'')+'</div>').join('')||'<div class="sub">No study logged yet.</div>';
+ $('#lg').innerHTML=(dayStudy.length?'':'<div class="sub" style="margin-bottom:4px">Recent entries:</div>')+showLogs.map(l=>'<div class="pl"><b>'+(l.d===ds?r1(l.h)+' h':fmt(l.d))+'</b><span style="flex:1">'+esc(nm(l.t))+(l.d===ds?'':' · '+r1(l.h)+' h')+'</span><button class="x" aria-label="Remove" data-ts="'+l.ts+'">×</button></div>').join('')||'<div class="sub">No study logged yet.</div>';
  $('#lg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.log=S.log.filter(l=>String(l.ts)!==b.dataset.ts);save();render()});
 
+ // Chinese HSK Log (Row 1 Col 2)
  const dayCn=S.cn.filter(x=>x.d===ds),cnMins=dayCn.reduce((a,x)=>a+x.m,0);
  $('#cnw').textContent=cnMins+' min · '+streak(d=>S.cn.some(x=>x.d===d),today)+'d streak';
  const showCn=dayCn.length?dayCn.slice().reverse():S.cn.slice(-3).reverse();
- $('#cnl').innerHTML=(dayCn.length?'':'<div class="sub" style="margin-bottom:4px">Recent entries:</div>')+showCn.map(x=>'<div class="pl"><b>'+(x.d===ds?x.m+'m':fmt(x.d))+'</b><span style="flex:1">'+(x.w?x.w+' words':'Practice')+(x.l?' · '+esc(x.l):'')+'</span>'+(own?'<button class="x" aria-label="Remove" data-ts="'+x.ts+'">×</button>':'')+'</div>').join('')||'<div class="sub">No Chinese practice logged yet.</div>';
+ $('#cnl').innerHTML=(dayCn.length?'':'<div class="sub" style="margin-bottom:4px">Recent entries:</div>')+showCn.map(x=>'<div class="pl"><b>'+(x.d===ds?x.m+'m':fmt(x.d))+'</b><span style="flex:1">'+(x.w?x.w+' words':'Practice')+(x.l?' · '+esc(x.l):'')+'</span><button class="x" aria-label="Remove" data-ts="'+x.ts+'">×</button></div>').join('')||'<div class="sub">No Chinese practice logged yet.</div>';
  $('#cnl').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.cn=S.cn.filter(x=>String(x.ts)!==b.dataset.ts);save();render()});
 
+ // Ecommerce Log (Row 1 Col 3)
  const eh=ecOn(ds),tg=S.ecT||1;
  $('#ecs').textContent=r1(eh)+' / '+r1(tg)+' h';
  $('#ecb').style.width=Math.min(100,eh/tg*100)+'%';$('#ect').value=tg;
  const dayEc=S.ec.filter(x=>x.d===ds),showEc=dayEc.length?dayEc.slice().reverse():S.ec.slice(-3).reverse();
- $('#ecl').innerHTML=(dayEc.length?'':'<div class="sub" style="margin-bottom:4px">Recent entries:</div>')+showEc.map(x=>'<div class="pl"><b>'+(x.d===ds?r1(x.h)+' h':fmt(x.d))+'</b><span style="flex:1">'+esc(x.w)+(x.q?' ('+x.q+'u)':'')+'</span>'+(own?'<button class="x" aria-label="Remove" data-ts="'+x.ts+'">×</button>':'')+'</div>').join('')||'<div class="sub">No ecommerce work logged yet.</div>';
+ $('#ecl').innerHTML=(dayEc.length?'':'<div class="sub" style="margin-bottom:4px">Recent entries:</div>')+showEc.map(x=>'<div class="pl"><b>'+(x.d===ds?r1(x.h)+' h':fmt(x.d))+'</b><span style="flex:1">'+esc(x.w)+(x.q?' ('+x.q+'u)':'')+'</span><button class="x" aria-label="Remove" data-ts="'+x.ts+'">×</button></div>').join('')||'<div class="sub">No ecommerce work logged yet.</div>';
  $('#ecl').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.ec=S.ec.filter(x=>String(x.ts)!==b.dataset.ts);save();render()});
 
+ // Prayers (Row 2 Col 1)
  const np=NM.filter((_,i)=>o.n[i]).length;
  $('#np').textContent=np+' / 5 · '+streak(d=>NM.every((_,i)=>D(d).n[i]),today)+'d streak';
- $('#nm').innerHTML=NM.map((n,i)=>'<label class="ck'+(o.n[i]?' d':'')+'"><input type="checkbox" data-n="'+i+'"'+(o.n[i]?' checked':'')+(own?'':' disabled')+'><span>'+n+'</span></label>').join('');
+ $('#nm').innerHTML=NM.map((n,i)=>'<label class="ck'+(o.n[i]?' d':'')+'"><input type="checkbox" data-n="'+i+'"'+(o.n[i]?' checked':'')+'><span>'+n+'</span></label>').join('');
  $('#nm').querySelectorAll('input').forEach(x=>x.onchange=()=>wr(ds,o=>{o.n[x.dataset.n]=x.checked}));
 
- $('#sl').value=o.s;$('#wu').value=o.w;$('#sl').disabled=!own;$('#wu').disabled=!own;const h=slp(o);
+ // Sleep (Row 2 Col 2)
+ $('#sl').value=o.s;$('#wu').value=o.w;const h=slp(o);
  $('#smh').textContent=h==null?'':r1(h)+' h';
  $('#sm').textContent=h==null?'Enter bedtime (night before) and wake-up time.':'Total sleep: '+r1(h)+' hours';
 
+ // Daily Gaming Log (Row 2 Col 3)
  const al=S.gm.includes(wdy(ds)),gm=o.g||0,bad=!gcomp(ds);
  $('#tdgst').textContent=(gm>0?r1(gm)+' h':o.gq==='n'?'No gaming':'Not logged');
  $('#tdgtx').innerHTML=(al?'Allowed on '+fmt(ds)+' (cap '+S.gcap+' h). ':'<b>Locked on '+fmt(ds)+'.</b> ')+(bad?'<span style="color:var(--bad);font-weight:600">'+(al?'Over cap':'Rule break')+'</span>':'');
@@ -705,12 +479,12 @@ function dayPlan(c){if(S.tp&&S.tp.d===c.rf&&S.tp.v===2)return S.tp.items;
  S.tp={d:c.rf,v:2,items};save(true);return items}
 
 function rPlanToday(){
- const c=calc(),t=ymd(new Date()),pre=t<S.start||!isOwner(),items=dayPlan(c);
+ const c=calc(),t=ymd(new Date()),pre=t<S.start,items=dayPlan(c);
  if(!items.length){$('#dtl').innerHTML='<div class="sub" style="padding:4px 0">'+(c.rem<0.05?'Everything is covered. Use mock tests and weak-spot revision.':'No topics planned.')+'</div>';return}
  $('#dtl').innerHTML=items.map((x,i)=>{const tp=S.topics.find(y=>y.id===x.id);if(!tp)return'';const e=S.log.find(l=>l.a&&l.d===c.rf&&l.t===x.id),f=e?Math.round(e.h/x.u*4)/4:0;
-  return'<div style="padding:8px 0;border-top:1px solid var(--bd)"><div class="row sp"><b>'+esc(tp.n)+'</b><span class="sub">'+(tp.s==='M'?'Maths':'Physics')+' · '+r1(x.u)+' h</span></div><div class="row" style="margin-top:6px">'+[[0,'None'],[.25,'¼'],[.5,'½'],[.75,'¾'],[1,'Done']].map(o=>'<button class="chip'+(f===o[0]?' on':'')+'" style="padding:5px 11px;font-size:12px" data-i="'+i+'" data-f="'+o[0]+'"'+(pre?' disabled':'')+'>'+o[1]+'</button>').join('')+'</div></div>'}).join('')+''+(isOwner()?'<div class="row" style="margin-top:8px"><button class="s sm" id="rpl">Re-plan</button></div>':'')+'';
+  return'<div style="padding:8px 0;border-top:1px solid var(--bd)"><div class="row sp"><b>'+esc(tp.n)+'</b><span class="sub">'+(tp.s==='M'?'Maths':'Physics')+' · '+r1(x.u)+' h</span></div><div class="row" style="margin-top:6px">'+[[0,'None'],[.25,'¼'],[.5,'½'],[.75,'¾'],[1,'Done']].map(o=>'<button class="chip'+(f===o[0]?' on':'')+'" style="padding:5px 11px;font-size:12px" data-i="'+i+'" data-f="'+o[0]+'"'+(pre?' disabled':'')+'>'+o[1]+'</button>').join('')+'</div></div>'}).join('')+'<div class="row" style="margin-top:8px"><button class="s sm" id="rpl">Re-plan</button></div>';
  $('#dtl').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const x=items[+b.dataset.i],f=+b.dataset.f;S.log=S.log.filter(l=>!(l.a&&l.d===t&&l.t===x.id));if(f>0)S.log.push({d:t,t:x.id,h:Math.round(x.u*f*100)/100,a:true,ts:Date.now()+Math.random()});save();render()});
- if($('#rpl'))$('#rpl').onclick=()=>{S.tp=null;save();render()};
+ $('#rpl').onclick=()=>{S.tp=null;save();render()};
 }
 
 const WT=['Push','Pull','Legs','Arms','Chest & Shoulders','Back & Forearms'],WS=['Push','Pull','Legs','Arms','C&S','B&F'];
@@ -736,6 +510,7 @@ function rExtra(){
  $('#gdc').innerHTML=[1,2,3,4,5,6,0].map(w=>'<button class="chip'+(S.gd.includes(w)?' on':'')+'" data-w="'+w+'">'+DAYS[w]+'</button>').join('');
  $('#gdc').querySelectorAll('button').forEach(b=>b.onclick=()=>{const w=+b.dataset.w;S.gd=S.gd.includes(w)?S.gd.filter(x=>x!==w):S.gd.concat(w);save();render()});
 
+ // Gaming rules & streak
  const o=D(ds),al=S.gm.includes(wdy(ds)),gm=o.g||0,bad=!gcomp(ds);let s=0,d=today;while(d>=S.start&&gcomp(d)){s++;d=addD(d,-1)}
  $('#gst').textContent='Clean streak: '+s+(s===1?' day':' days');
  $('#gtx').innerHTML=(al?'Allowed on '+fmt(ds)+' (up to '+S.gcap+' h). ':'<b>Locked on '+fmt(ds)+'.</b> ')+(gm>0?'Logged: <b>'+r1(gm)+' h</b>':o.gq==='n'?'<b>No gaming logged</b>':'Not logged yet')+(bad?'<div class="warn">'+(al?'Over the daily cap.':'Gaming on a locked day breaks the streak.')+'</div>':'');
@@ -746,7 +521,7 @@ function rExtra(){
 }
 
 function rStudy(){
- const own=isOwner(),c=calc(),pcs=x=>Math.min(100,Math.round(x*100));
+ const c=calc(),pcs=x=>Math.min(100,Math.round(x*100));
  const last=addD(S.exam,-S.buf-1),before=c.today<S.start;
  const over=c.target>S.cap,behind=c.target>c.base*1.12&&c.diff>0&&!before,ahead=c.target<c.base*.9&&!before;
  const tag=before?['Starts '+fmt(S.start),'var(--ok)']:ahead?['Ahead','var(--ok)']:behind?['Behind: catching up','var(--bad)']:['On track','var(--ok)'];
@@ -757,11 +532,13 @@ function rStudy(){
  +(over?'<div class="warn">This needs '+r1(c.target)+' h/day, above your '+S.cap+' h cap. Trim topic hours, raise the cap, or move the exam date.</div>':'')
  +(c.rem<0.05?'<div class="note">All topics finished. Use the time for past papers and weak spots.</div>':'')+(S.exOk?'':'<div class="warn">Exam date is still a placeholder. Set the real date under Exam & pace settings.</div>');
 
+ // Mock Tests Log (moved to Study tab)
  const mk=S.mk.slice().sort((a,b)=>a.d<b.d?-1:1),L=mk[mk.length-1];
  $('#mkm').textContent=L?'Latest: M '+L.m+' · P '+L.p:'Goal 80+';
- $('#mkl').innerHTML=mk.slice().reverse().slice(0,5).map(x=>'<div class="pl"><b>'+fmt(x.d)+'</b><span style="flex:1">M '+x.m+' · P '+x.p+(x.n?' · '+esc(x.n):'')+'</span>'+(own?'<button class="x" aria-label="Remove" data-ts="'+x.ts+'">×</button>':'')+'</div>').join('')||'<div class="sub">No mock tests logged yet.</div>';
+ $('#mkl').innerHTML=mk.slice().reverse().slice(0,5).map(x=>'<div class="pl"><b>'+fmt(x.d)+'</b><span style="flex:1">M '+x.m+' · P '+x.p+(x.n?' · '+esc(x.n):'')+'</span><button class="x" aria-label="Remove" data-ts="'+x.ts+'">×</button></div>').join('')||'<div class="sub">No mock tests logged yet.</div>';
  $('#mkl').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.mk=S.mk.filter(x=>String(x.ts)!==b.dataset.ts);save();render()});
 
+ // 40-day Study Schedule (moved from Schedule tab to Study tab)
  const sm=sim(c),nm=id=>{const x=S.topics.find(y=>y.id===id);return x?x.n:''},s40=[];
  $('#s40-meta').textContent='Next 40 days from '+fmt(c.rf);
  for(let i=0;i<40;i++){
@@ -784,7 +561,7 @@ function rStudy(){
  const pl=plan(c);
  $('#pl').innerHTML=pl.out.length?pl.out.map(x=>'<div class="pl"><b>'+(x.d===c.today?'Today':fmt(x.d))+'</b><span>'+(x.items.length?esc(x.items.join(', ')):'Done for the day')+'</span></div>').join('')+(pl.more?'<div class="sub" style="margin-top:6px">More topics follow. The plan reshuffles after every log.</div>':''):'<div class="sub">Nothing left to plan.</div>';
 
- $('#tl').innerHTML=S.topics.map(t=>{const d=Math.min(t.h,done(t.id));return'<div class="t"><div><span class="sub">'+(t.s==='M'?'Maths':'Physics')+'</span> '+esc(t.n)+'<div class="bar" style="margin-top:4px;height:6px"><i style="width:'+pcs(t.h?d/t.h:0)+'%;background:'+(t.s==='M'?'var(--m)':'var(--p)')+'"></i></div><span class="sub">'+r1(d)+' / '+t.h+' h</span></div><input type="number" min="1" step="0.5" value="'+t.h+'" data-id="'+t.id+'"'+(own?'':' disabled')+'></div>'}).join('');
+ $('#tl').innerHTML=S.topics.map(t=>{const d=Math.min(t.h,done(t.id));return'<div class="t"><div><span class="sub">'+(t.s==='M'?'Maths':'Physics')+'</span> '+esc(t.n)+'<div class="bar" style="margin-top:4px;height:6px"><i style="width:'+pcs(t.h?d/t.h:0)+'%;background:'+(t.s==='M'?'var(--m)':'var(--p)')+'"></i></div><span class="sub">'+r1(d)+' / '+t.h+' h</span></div><input type="number" min="1" step="0.5" value="'+t.h+'" data-id="'+t.id+'"></div>'}).join('');
  $('#tl').querySelectorAll('input').forEach(i=>i.onchange=()=>{const t=S.topics.find(x=>x.id===i.dataset.id),v=parseFloat(i.value);if(t&&v>0){t.h=v;save();render()}});
  $('#ex').value=S.exam;$('#bf').value=S.buf;$('#cp').value=S.cap;
 }
@@ -860,14 +637,14 @@ function rReview(){
  $('#rgs').textContent='Gamed on '+days.filter(d=>(D(d).g||0)>0).length+' of '+days.filter(d=>d<=t).length+' days · '+r1(gmH)+' h total · '+rb+' rule break'+(rb===1?'':'s');
  $('#rec').innerHTML=S.ec.filter(x=>days.includes(x.d)).map(x=>'<div class="pl"><b>'+fmt(x.d)+'</b><span style="flex:1">'+esc(x.w)+(x.q?' ('+x.q+' units)':'')+'</span><span class="sub">'+r1(x.h)+' h</span></div>').join('')||'<div class="sub">No ecommerce work logged this week.</div>';
  $('#rwo').innerHTML=days.filter(d=>S.gw[d]).map(d=>'<div class="pl"><b>'+fmt(d)+'</b><span style="flex:1"><strong>'+esc(S.gw[d].k)+'</strong>'+(S.gw[d].n?' · '+esc(S.gw[d].n):'')+'</span></div>').join('')||'<div class="sub">No workouts logged this week.</div>';
- $('#rvn').value=S.rv[w]||'';$('#rvn').disabled=!isOwner();$('#rvn').placeholder=isOwner()?'What went well? What will I fix next week?':'Observer mode: notes are read-only.';
+ $('#rvn').value=S.rv[w]||'';
 
  const n=new Date(),f=new Date(n.getFullYear(),n.getMonth()+cmo,1),dim=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),off=(f.getDay()+6)%7;
  $('#cml').textContent=f.toLocaleDateString(undefined,{month:'long',year:'numeric'});
  $('#cn2').disabled=cmo>=0;
- let calHtml='';['M','T','W','T','F','S','S'].forEach(x=>calHtml+='<div style="background:none">'+x+'</div>');for(let i=0;i<off;i++)calHtml+='<div style="background:none"></div>';
- for(let i=1;i<=dim;i++){const d=f.getFullYear()+'-'+p2(f.getMonth()+1)+'-'+p2(i);if(d>t){calHtml+='<div style="opacity:.4">'+i+'</div>';continue}if(d<S.start){calHtml+='<div class="clk" data-d="'+d+'" style="opacity:.55">'+i+'</div>';continue}const s=dayScore(d,c.base);calHtml+='<div class="clk" data-d="'+d+'" title="Log or edit '+fmt(d)+'" style="background:color-mix(in srgb,var(--gold) '+Math.round((.08+.82*s)*100)+'%,transparent);color:'+(s>.55?'var(--onGold)':'var(--tx)')+(d===t?';outline:2px solid var(--ac)':d===ds?';outline:2px solid var(--p)':'')+'">'+i+'</div>'}
- $('#cal').innerHTML=calHtml;$('#cal').querySelectorAll('.clk').forEach(x=>x.onclick=()=>setDate(x.dataset.d,true));
+ let h='';['M','T','W','T','F','S','S'].forEach(x=>h+='<div style="background:none">'+x+'</div>');for(let i=0;i<off;i++)h+='<div style="background:none"></div>';
+ for(let i=1;i<=dim;i++){const d=f.getFullYear()+'-'+p2(f.getMonth()+1)+'-'+p2(i);if(d>t){h+='<div style="opacity:.4">'+i+'</div>';continue}if(d<S.start){h+='<div class="clk" data-d="'+d+'" style="opacity:.55">'+i+'</div>';continue}const s=dayScore(d,c.base);h+='<div class="clk" data-d="'+d+'" title="Log or edit '+fmt(d)+'" style="background:color-mix(in srgb,var(--gold) '+Math.round((.08+.82*s)*100)+'%,transparent);color:'+(s>.55?'var(--onGold)':'var(--tx)')+(d===t?';outline:2px solid var(--ac)':d===ds?';outline:2px solid var(--p)':'')+'">'+i+'</div>'}
+ $('#cal').innerHTML=h;$('#cal').querySelectorAll('.clk').forEach(x=>x.onclick=()=>setDate(x.dataset.d,true));
 }
 
 function ensureEc(){let ch=false;if(!S.ecSeen){S.ecSeen=true;ch=true;if(!S.rt.some(i=>i.id==='ecom'))S.rt.push({id:'ecom',t:'20:00',n:'Ecommerce work, 8 to 9 pm',w:'all'})}
@@ -887,7 +664,7 @@ function render(){
  rDateBar();rWelcome();rNow();rRtc();rTimer();rTodayLogs();rPlanToday();rExtra();rStudy();rReview();rSync();
 }
 
-function addLog(t,h,d){if(!isOwner()||!t||!(h>0))return;S.log.push({d:d||ds,t,h:Math.round(h*100)/100,ts:Date.now()+Math.random()});save();render()}
+function addLog(t,h,d){if(!t||!(h>0))return;S.log.push({d:d||ds,t,h:Math.round(h*100)/100,ts:Date.now()+Math.random()});save();render()}
 
 $('#ds').onchange=e=>{if(e.target.value)setDate(e.target.value,false)};
 $('#dsp').onclick=()=>setDate(addD(ds,-1),false);
@@ -917,40 +694,12 @@ $('#bf2').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileRe
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1)==='gym'?'extra':location.hash.slice(1);if(TABS.includes(h)&&h!==tab){tab=h;render()}});
 $('#eca').onclick=()=>{const w=$('#ecw').value.trim(),h=parseFloat($('#ech').value),q=parseInt($('#ecq').value)||0;if(!w||!(h>0))return;S.ec.push({d:ds,w,h:Math.round(h*100)/100,q,ts:Date.now()+Math.random()});$('#ecw').value='';$('#ech').value='';$('#ecq').value='';save();render()};
 $('#ect').onchange=e=>{const v=parseFloat(e.target.value);if(v>0){S.ecT=v;save();render()}};
-$('#fb-cfg-save').onclick=()=>{
- const cfg=parseFbConfig($('#fb-cfg-in').value);
- if(!cfg||!cfg.apiKey||!cfg.projectId){syncMsg='Invalid Firebase config — make sure apiKey and projectId are included.';rSync();return}
- FB_CFG=cfg;
- try{localStorage.setItem(FB_CFG_KEY,JSON.stringify(cfg))}catch(e){}
- syncMsg='Config saved. Initializing Firebase...';
- $('#fb-cfg-det').open=false;
- rSync();
- initFirebase();
-};
-$('#fb-cfg-clear').onclick=()=>{
- FB_CFG=null;fbUser=null;
- try{localStorage.removeItem(FB_CFG_KEY)}catch(e){}
- $('#fb-cfg-in').value='';
- syncMsg='Firebase config cleared.';
- rSync();
-};
-$('#fb-in').onclick=async()=>{
- const em=$('#fb-em').value.trim(),pw=$('#fb-pw').value;
- if(!em||!pw||!fbAuth||!fbMod)return;
- syncMsg='Signing in...';rSync();
- try{await fbMod.signInWithEmailAndPassword(fbAuth,em,pw);$('#fb-pw').value=''}
- catch(e){syncMsg='Sign-in failed: '+(e.code||e.message);rSync()}
-};
-$('#fb-up').onclick=async()=>{
- const em=$('#fb-em').value.trim(),pw=$('#fb-pw').value;
- if(!em||!pw||!fbAuth||!fbMod)return;
- syncMsg='Creating account...';rSync();
- try{await fbMod.createUserWithEmailAndPassword(fbAuth,em,pw);$('#fb-pw').value=''}
- catch(e){syncMsg='Sign-up failed: '+(e.code||e.message);rSync()}
-};
-$('#sys').onclick=()=>fbPull();
-$('#syd').onclick=async()=>{if(fbAuth&&fbMod){await fbMod.signOut(fbAuth);syncMsg='Signed out.';rSync()}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&fbUser)fbPull()});
+$('#syc').onclick=()=>{const v=$('#syt').value.trim();if(v){syncMsg='Connecting...';rSync();gConnect(v)}};
+$('#sys').onclick=()=>gPull();
+$('#syl').onclick=()=>{const u=location.origin+location.pathname+'#sync='+encodeURIComponent(GS.token);(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{syncMsg='Setup link copied. Open it once on each device and keep it private, it contains your token.'},()=>{syncMsg='Could not copy. Paste your token on the other device instead.'}).then(rSync)};
+$('#syd').onclick=()=>{GS={};try{localStorage.removeItem('dwdhub-gist')}catch(e){}syncMsg='';rSync()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)gPull()});
 setInterval(()=>{const c=$('#clk');if(c)c.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})},20000);
-load();applyAuthUI();render();initFirebase();
+load();render();init();gPull();
+(()=>{const m=location.hash.match(/^#sync=(.+)$/);if(m){const tok=decodeURIComponent(m[1]);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}setTimeout(()=>gConnect(tok),300)}})();
 </script></body></html>
