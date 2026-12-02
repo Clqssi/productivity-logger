@@ -5,6 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
 <meta name="description" content="Daily routine, prayers, sleep, gym, gaming, and CSCA study tracker">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Daily Hub">
@@ -234,7 +235,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   <div class="c s4">
    <div class="row sp"><h2>Daily gaming log</h2><span class="sub" id="tdgst"></span></div>
    <div class="sub" id="tdgtx" style="margin:6px 0 10px"></div>
-   <div class="row edit-only"><button class="s" id="tdgz">Didn’t game</button><input id="tdgh" type="number" step="0.25" min="0.25" placeholder="hours" style="width:88px"><button id="tdga">I gamed</button></div>
+   <div class="row edit-only"><button class="s" id="tdgz">Didn’t game</button><input id="tdgh" type="number" step="0.25" min="0.25" placeholder="hours" style="width:88px"><button class="tdga" id="tdga">I gamed</button></div>
    <div class="wd" id="tdgmwk" style="margin-top:14px"></div>
   </div>
  </div>
@@ -396,7 +397,6 @@ const TABS=['today','extra','study','review'];
 let tab=(h=>{if(h==='gym')return'extra';return TABS.includes(h)?h:'today'})(location.hash.slice(1));
 const K='dwdhub1';
 function load(){try{const v=localStorage.getItem(K);if(v){const o=JSON.parse(v);if(o.v===3)S=Object.assign(fresh(),o)}}catch(e){}}
-// Optional hardcoded Firebase config: paste your object here if you don't want to paste it in the UI on new devices
 const DEFAULT_FB_CONFIG = {
   apiKey: "AIzaSyBUEXyf0nQ3vWLsgvrDKeRgSu89zXYKNIE",
   authDomain: "productivity-logger.firebaseapp.com",
@@ -652,7 +652,6 @@ function rTimer(){
 
 function rTodayLogs(){
  const o=D(ds),today=ymd(new Date()),isT=ds===today;
- // Routine
  $('#rth').textContent=isT?'Today’s routine':'Routine';
  const its=S.rt.filter(i=>applies(i,ds)).sort((a,b)=>sortk(a.t)-sortk(b.t));
  const own=isOwner(),nd=its.filter(i=>o.r[i.id]).length;
@@ -661,7 +660,6 @@ function rTodayLogs(){
  $('#rt').querySelectorAll('input').forEach(x=>x.onchange=()=>wr(ds,o=>{o.r[x.dataset.r]=x.checked}));
  $('#rt').querySelectorAll('.x').forEach(b=>b.onclick=e=>{e.preventDefault();S.rt=S.rt.filter(i=>i.id!==b.dataset.del);save();render()});
 
- // Study Log (Row 1 Col 1)
  const dayStudy=S.log.filter(l=>l.d===ds);
  $('#stl').textContent=r1(hrsOn(ds))+' h logged';
  const sel=$('#tp').value;$('#tp').innerHTML=S.topics.map(t=>'<option value="'+t.id+'">'+(t.s==='M'?'Maths: ':'Physics: ')+esc(t.n)+'</option>').join('');if(sel)$('#tp').value=sel;
@@ -670,14 +668,12 @@ function rTodayLogs(){
  $('#lg').innerHTML=(dayStudy.length?'':'<div class="sub" style="margin-bottom:4px">Recent entries:</div>')+showLogs.map(l=>'<div class="pl"><b>'+(l.d===ds?r1(l.h)+' h':fmt(l.d))+'</b><span style="flex:1">'+esc(nm(l.t))+(l.d===ds?'':' · '+r1(l.h)+' h')+'</span>'+(own?'<button class="x" aria-label="Remove" data-ts="'+l.ts+'">×</button>':'')+'</div>').join('')||'<div class="sub">No study logged yet.</div>';
  $('#lg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.log=S.log.filter(l=>String(l.ts)!==b.dataset.ts);save();render()});
 
- // Chinese HSK Log (Row 1 Col 2)
  const dayCn=S.cn.filter(x=>x.d===ds),cnMins=dayCn.reduce((a,x)=>a+x.m,0);
  $('#cnw').textContent=cnMins+' min · '+streak(d=>S.cn.some(x=>x.d===d),today)+'d streak';
  const showCn=dayCn.length?dayCn.slice().reverse():S.cn.slice(-3).reverse();
  $('#cnl').innerHTML=(dayCn.length?'':'<div class="sub" style="margin-bottom:4px">Recent entries:</div>')+showCn.map(x=>'<div class="pl"><b>'+(x.d===ds?x.m+'m':fmt(x.d))+'</b><span style="flex:1">'+(x.w?x.w+' words':'Practice')+(x.l?' · '+esc(x.l):'')+'</span>'+(own?'<button class="x" aria-label="Remove" data-ts="'+x.ts+'">×</button>':'')+'</div>').join('')||'<div class="sub">No Chinese practice logged yet.</div>';
  $('#cnl').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.cn=S.cn.filter(x=>String(x.ts)!==b.dataset.ts);save();render()});
 
- // Ecommerce Log (Row 1 Col 3)
  const eh=ecOn(ds),tg=S.ecT||1;
  $('#ecs').textContent=r1(eh)+' / '+r1(tg)+' h';
  $('#ecb').style.width=Math.min(100,eh/tg*100)+'%';$('#ect').value=tg;
@@ -685,18 +681,15 @@ function rTodayLogs(){
  $('#ecl').innerHTML=(dayEc.length?'':'<div class="sub" style="margin-bottom:4px">Recent entries:</div>')+showEc.map(x=>'<div class="pl"><b>'+(x.d===ds?r1(x.h)+' h':fmt(x.d))+'</b><span style="flex:1">'+esc(x.w)+(x.q?' ('+x.q+'u)':'')+'</span>'+(own?'<button class="x" aria-label="Remove" data-ts="'+x.ts+'">×</button>':'')+'</div>').join('')||'<div class="sub">No ecommerce work logged yet.</div>';
  $('#ecl').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.ec=S.ec.filter(x=>String(x.ts)!==b.dataset.ts);save();render()});
 
- // Prayers (Row 2 Col 1)
  const np=NM.filter((_,i)=>o.n[i]).length;
  $('#np').textContent=np+' / 5 · '+streak(d=>NM.every((_,i)=>D(d).n[i]),today)+'d streak';
  $('#nm').innerHTML=NM.map((n,i)=>'<label class="ck'+(o.n[i]?' d':'')+'"><input type="checkbox" data-n="'+i+'"'+(o.n[i]?' checked':'')+(own?'':' disabled')+'><span>'+n+'</span></label>').join('');
  $('#nm').querySelectorAll('input').forEach(x=>x.onchange=()=>wr(ds,o=>{o.n[x.dataset.n]=x.checked}));
 
- // Sleep (Row 2 Col 2)
  $('#sl').value=o.s;$('#wu').value=o.w;$('#sl').disabled=!own;$('#wu').disabled=!own;const h=slp(o);
  $('#smh').textContent=h==null?'':r1(h)+' h';
  $('#sm').textContent=h==null?'Enter bedtime (night before) and wake-up time.':'Total sleep: '+r1(h)+' hours';
 
- // Daily Gaming Log (Row 2 Col 3)
  const al=S.gm.includes(wdy(ds)),gm=o.g||0,bad=!gcomp(ds);
  $('#tdgst').textContent=(gm>0?r1(gm)+' h':o.gq==='n'?'No gaming':'Not logged');
  $('#tdgtx').innerHTML=(al?'Allowed on '+fmt(ds)+' (cap '+S.gcap+' h). ':'<b>Locked on '+fmt(ds)+'.</b> ')+(bad?'<span style="color:var(--bad);font-weight:600">'+(al?'Over cap':'Rule break')+'</span>':'');
@@ -743,7 +736,6 @@ function rExtra(){
  $('#gdc').innerHTML=[1,2,3,4,5,6,0].map(w=>'<button class="chip'+(S.gd.includes(w)?' on':'')+'" data-w="'+w+'">'+DAYS[w]+'</button>').join('');
  $('#gdc').querySelectorAll('button').forEach(b=>b.onclick=()=>{const w=+b.dataset.w;S.gd=S.gd.includes(w)?S.gd.filter(x=>x!==w):S.gd.concat(w);save();render()});
 
- // Gaming rules & streak
  const o=D(ds),al=S.gm.includes(wdy(ds)),gm=o.g||0,bad=!gcomp(ds);let s=0,d=today;while(d>=S.start&&gcomp(d)){s++;d=addD(d,-1)}
  $('#gst').textContent='Clean streak: '+s+(s===1?' day':' days');
  $('#gtx').innerHTML=(al?'Allowed on '+fmt(ds)+' (up to '+S.gcap+' h). ':'<b>Locked on '+fmt(ds)+'.</b> ')+(gm>0?'Logged: <b>'+r1(gm)+' h</b>':o.gq==='n'?'<b>No gaming logged</b>':'Not logged yet')+(bad?'<div class="warn">'+(al?'Over the daily cap.':'Gaming on a locked day breaks the streak.')+'</div>':'');
@@ -754,7 +746,7 @@ function rExtra(){
 }
 
 function rStudy(){
- const c=calc(),pcs=x=>Math.min(100,Math.round(x*100));
+ const own=isOwner(),c=calc(),pcs=x=>Math.min(100,Math.round(x*100));
  const last=addD(S.exam,-S.buf-1),before=c.today<S.start;
  const over=c.target>S.cap,behind=c.target>c.base*1.12&&c.diff>0&&!before,ahead=c.target<c.base*.9&&!before;
  const tag=before?['Starts '+fmt(S.start),'var(--ok)']:ahead?['Ahead','var(--ok)']:behind?['Behind: catching up','var(--bad)']:['On track','var(--ok)'];
@@ -765,13 +757,11 @@ function rStudy(){
  +(over?'<div class="warn">This needs '+r1(c.target)+' h/day, above your '+S.cap+' h cap. Trim topic hours, raise the cap, or move the exam date.</div>':'')
  +(c.rem<0.05?'<div class="note">All topics finished. Use the time for past papers and weak spots.</div>':'')+(S.exOk?'':'<div class="warn">Exam date is still a placeholder. Set the real date under Exam & pace settings.</div>');
 
- // Mock Tests Log (moved to Study tab)
  const mk=S.mk.slice().sort((a,b)=>a.d<b.d?-1:1),L=mk[mk.length-1];
  $('#mkm').textContent=L?'Latest: M '+L.m+' · P '+L.p:'Goal 80+';
  $('#mkl').innerHTML=mk.slice().reverse().slice(0,5).map(x=>'<div class="pl"><b>'+fmt(x.d)+'</b><span style="flex:1">M '+x.m+' · P '+x.p+(x.n?' · '+esc(x.n):'')+'</span>'+(own?'<button class="x" aria-label="Remove" data-ts="'+x.ts+'">×</button>':'')+'</div>').join('')||'<div class="sub">No mock tests logged yet.</div>';
  $('#mkl').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.mk=S.mk.filter(x=>String(x.ts)!==b.dataset.ts);save();render()});
 
- // 40-day Study Schedule (moved from Schedule tab to Study tab)
  const sm=sim(c),nm=id=>{const x=S.topics.find(y=>y.id===id);return x?x.n:''},s40=[];
  $('#s40-meta').textContent='Next 40 days from '+fmt(c.rf);
  for(let i=0;i<40;i++){
@@ -794,7 +784,7 @@ function rStudy(){
  const pl=plan(c);
  $('#pl').innerHTML=pl.out.length?pl.out.map(x=>'<div class="pl"><b>'+(x.d===c.today?'Today':fmt(x.d))+'</b><span>'+(x.items.length?esc(x.items.join(', ')):'Done for the day')+'</span></div>').join('')+(pl.more?'<div class="sub" style="margin-top:6px">More topics follow. The plan reshuffles after every log.</div>':''):'<div class="sub">Nothing left to plan.</div>';
 
- $('#tl').innerHTML=S.topics.map(t=>{const d=Math.min(t.h,done(t.id));return'<div class="t"><div><span class="sub">'+(t.s==='M'?'Maths':'Physics')+'</span> '+esc(t.n)+'<div class="bar" style="margin-top:4px;height:6px"><i style="width:'+pcs(t.h?d/t.h:0)+'%;background:'+(t.s==='M'?'var(--m)':'var(--p)')+'"></i></div><span class="sub">'+r1(d)+' / '+t.h+' h</span></div><input type="number" min="1" step="0.5" value="'+t.h+'" data-id="'+t.id+'"'+(isOwner()?'':' disabled')+'></div>'}).join('');
+ $('#tl').innerHTML=S.topics.map(t=>{const d=Math.min(t.h,done(t.id));return'<div class="t"><div><span class="sub">'+(t.s==='M'?'Maths':'Physics')+'</span> '+esc(t.n)+'<div class="bar" style="margin-top:4px;height:6px"><i style="width:'+pcs(t.h?d/t.h:0)+'%;background:'+(t.s==='M'?'var(--m)':'var(--p)')+'"></i></div><span class="sub">'+r1(d)+' / '+t.h+' h</span></div><input type="number" min="1" step="0.5" value="'+t.h+'" data-id="'+t.id+'"'+(own?'':' disabled')+'></div>'}).join('');
  $('#tl').querySelectorAll('input').forEach(i=>i.onchange=()=>{const t=S.topics.find(x=>x.id===i.dataset.id),v=parseFloat(i.value);if(t&&v>0){t.h=v;save();render()}});
  $('#ex').value=S.exam;$('#bf').value=S.buf;$('#cp').value=S.cap;
 }
@@ -875,9 +865,9 @@ function rReview(){
  const n=new Date(),f=new Date(n.getFullYear(),n.getMonth()+cmo,1),dim=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),off=(f.getDay()+6)%7;
  $('#cml').textContent=f.toLocaleDateString(undefined,{month:'long',year:'numeric'});
  $('#cn2').disabled=cmo>=0;
- let h='';['M','T','W','T','F','S','S'].forEach(x=>h+='<div style="background:none">'+x+'</div>');for(let i=0;i<off;i++)h+='<div style="background:none"></div>';
- for(let i=1;i<=dim;i++){const d=f.getFullYear()+'-'+p2(f.getMonth()+1)+'-'+p2(i);if(d>t){h+='<div style="opacity:.4">'+i+'</div>';continue}if(d<S.start){h+='<div class="clk" data-d="'+d+'" style="opacity:.55">'+i+'</div>';continue}const s=dayScore(d,c.base);h+='<div class="clk" data-d="'+d+'" title="Log or edit '+fmt(d)+'" style="background:color-mix(in srgb,var(--gold) '+Math.round((.08+.82*s)*100)+'%,transparent);color:'+(s>.55?'var(--onGold)':'var(--tx)')+(d===t?';outline:2px solid var(--ac)':d===ds?';outline:2px solid var(--p)':'')+'">'+i+'</div>'}
- $('#cal').innerHTML=h;$('#cal').querySelectorAll('.clk').forEach(x=>x.onclick=()=>setDate(x.dataset.d,true));
+ let calHtml='';['M','T','W','T','F','S','S'].forEach(x=>calHtml+='<div style="background:none">'+x+'</div>');for(let i=0;i<off;i++)calHtml+='<div style="background:none"></div>';
+ for(let i=1;i<=dim;i++){const d=f.getFullYear()+'-'+p2(f.getMonth()+1)+'-'+p2(i);if(d>t){calHtml+='<div style="opacity:.4">'+i+'</div>';continue}if(d<S.start){calHtml+='<div class="clk" data-d="'+d+'" style="opacity:.55">'+i+'</div>';continue}const s=dayScore(d,c.base);calHtml+='<div class="clk" data-d="'+d+'" title="Log or edit '+fmt(d)+'" style="background:color-mix(in srgb,var(--gold) '+Math.round((.08+.82*s)*100)+'%,transparent);color:'+(s>.55?'var(--onGold)':'var(--tx)')+(d===t?';outline:2px solid var(--ac)':d===ds?';outline:2px solid var(--p)':'')+'">'+i+'</div>'}
+ $('#cal').innerHTML=calHtml;$('#cal').querySelectorAll('.clk').forEach(x=>x.onclick=()=>setDate(x.dataset.d,true));
 }
 
 function ensureEc(){let ch=false;if(!S.ecSeen){S.ecSeen=true;ch=true;if(!S.rt.some(i=>i.id==='ecom'))S.rt.push({id:'ecom',t:'20:00',n:'Ecommerce work, 8 to 9 pm',w:'all'})}
