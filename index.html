@@ -120,7 +120,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  .pillnav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));margin:0;z-index:30;justify-content:space-around;background:var(--glassb);box-shadow:0 14px 32px rgba(8,40,18,.4);border-radius:30px}
  .pillnav button{flex:1;flex-direction:column;gap:3px;padding:7px 2px;font-size:11px;color:var(--mu);box-shadow:none}.pillnav button svg{display:block}.pillnav button.on{background:var(--gD);color:var(--onD)}
  .welcome{margin-bottom:16px}.bigs{gap:20px}.v.on{column-count:1!important}}
-@media (min-width:900px){.v.on{column-count:2;column-gap:18px}#v-today.on,#v-schedule.on,#v-review.on{column-count:1}.v.on>.c{break-inside:avoid}}
+@media (min-width:900px){.v.on{column-count:2;column-gap:18px}#v-today.on,#v-review.on{column-count:1}.v.on>.c{break-inside:avoid}}
 @media (max-width:380px){.hr{grid-template-columns:78px repeat(7,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body><div class="app">
@@ -234,12 +234,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
  <div class="c"><h2>Exam &amp; pace settings</h2><div class="row"><label class="sub">Exam date <input id="ex" type="date"></label><label class="sub">Revision days <input id="bf" type="number" min="0" max="14" style="width:64px"></label><label class="sub">Max h/day <input id="cp" type="number" min="1" max="12" step="0.5" style="width:64px"></label></div></div>
 </div>
 
-<!-- TAB 4: SCHEDULE -->
-<div class="v" id="v-schedule">
- <div class="c"><h2>Schedule to test day</h2><div class="sub" id="sch-s"></div><div class="sub" style="margin-top:6px">Uni = uni day, Gym = gym day · Tap any past day to log or edit it.</div></div>
- <div class="c"><div id="sch"></div></div>
-</div>
-
 <!-- TAB 5: REVIEW -->
 <div class="v" id="v-review">
  <div class="c"><div class="row sp"><h2 style="margin:0">Weekly performance</h2><div class="row"><button class="s sm" id="rp1">‹</button><span class="sub" id="rwl"></span><button class="s sm" id="rn1">›</button></div></div><div id="pf" style="margin-top:12px"></div></div>
@@ -285,7 +279,7 @@ const fresh=()=>({exam:'2027-01-10',exOk:false,v:3,start:'2026-12-01',buf:3,cap:
  rt:[['12:00','Wake up, water, get ready','all'],['12:30','Breakfast','all'],['13:30','Cycle to uni','uni'],['14:00','Uni (until 6pm)','uni'],['18:30','Gym','gym'],['20:00','Ecommerce work, 8 to 9 pm','all'],['21:00','Dinner','all'],['21:30','Study block (2 hours)','all'],['23:30','Chinese home study (30 min)','all'],['03:30','Wind down, sleep','all']].map((r,i)=>({id:r[1].startsWith('Ecommerce')?'ecom':'r'+i,t:r[0],n:r[1],w:r[2]}))});
 
 let S=fresh(),ref=null,ds=ymd(new Date());
-const TABS=['today','extra','study','schedule','review'];
+const TABS=['today','extra','study','review'];
 let tab=(h=>{if(h==='gym')return'extra';return TABS.includes(h)?h:'today'})(location.hash.slice(1));
 const K='dwdhub1';
 function load(){try{const v=localStorage.getItem(K);if(v){const o=JSON.parse(v);if(o.v===3)S=Object.assign(fresh(),o)}}catch(e){}}
@@ -358,7 +352,6 @@ const IC={
  today:'M3 11l9-8 9 8M5 9.5V20h14V9.5',
  extra:'M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12',
  study:'M4 4h12a3 3 0 013 3v13H7a3 3 0 01-3-3zM4 17a3 3 0 013-3h12',
- schedule:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
  review:'M5 20V10M12 20V4M19 20v-7'
 };
 const ARW='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
@@ -383,7 +376,7 @@ function rWelcome(){
  $('#wg1').textContent=isT?(h<5?'Good night,':h<12?'Good morning,':h<18?'Good afternoon,':'Good evening,'):'Logging '+fmt(ds);
  $('#wsub').textContent=isT?'Everything you log below saves to today. Use the date bar above to backfill past days.':'All cards below read and save to '+fmt(ds)+'.';
  $('#bigs').innerHTML=[
-  [c.diff>0?c.diff:0,'Days to exam','schedule'],
+  [c.diff>0?c.diff:0,'Days to exam','study'],
   [streak(d=>S.log.some(l=>l.d===d),t),'Study streak','review'],
   [r1(c.left)+' h','Study left today','study']
  ].map(x=>'<div class="bs"><b>'+x[0]+'</b><div>'+ico(x[2])+x[1]+'</div></div>').join('');
@@ -573,23 +566,6 @@ function rStudy(){
  $('#ex').value=S.exam;$('#bf').value=S.buf;$('#cp').value=S.cap;
 }
 
-function rSched(){
- const c=calc(),t=ymd(new Date()),ex=S.exam,last=addD(ex,-S.buf-1),pre=t<S.start,sm=sim(c),nm=id=>{const x=S.topics.find(y=>y.id===id);return x?x.n:''};
- if(c.diff<=0){$('#sch-s').textContent='The exam date has passed. Update it in Study settings.';$('#sch').innerHTML='';return}
- $('#sch-s').innerHTML='<b>'+c.n+'</b> study days · <b>'+S.buf+'</b> revision days · exam on <b>'+fmt(ex)+'</b> · '+r1(c.rem)+' h of content left. The plan recalculates after every log.';
- const rows=[];let wk='';
- for(let d=S.start;d<=ex;d=addD(d,1)){const w=addD(d,-((wdy(d)+6)%7));if(w!==wk){wk=w;rows.push('<div class="sub" style="margin:12px 0 4px;font-weight:600">Week of '+fmt(w)+'</div>')}
-  const mk=(wdy(d)>=1&&wdy(d)<=4?'Uni ':'')+(S.gd.includes(wdy(d))?'Gym':'');let body;
-  if(d===ex)body='<strong>CSCA exam day</strong>';
-  else if(d>last)body='Revision + mock test';
-  else if(d<c.rf){const h=hrsOn(d);body=h>0?'Logged '+r1(h)+' h '+(h>=c.base*.9?'on pace':'below pace'):'No study logged';}
-  else if(d===c.rf&&!pre){body=dayPlan(c).map(x=>esc(nm(x.id))+' ('+r1(x.u)+'h)').join(', ')||'Done for the day'}
-  else{const it=(sm[dn(d)-dn(c.rf)]||{items:[]}).items;body=it.length?it.map(i=>esc(i.n)+' ('+r1(i.h)+'h)').join(', '):'Free / extra revision'}
-  rows.push('<div class="pl'+(d<=t?' clk':'')+'" data-d="'+d+'"'+(d===t?' style="background:var(--mist);border-radius:10px;padding-left:8px"':'')+'><b>'+fmt(d)+(d===t?' · today':'')+'</b><span style="flex:1">'+body+'</span><span class="sub">'+mk+'</span></div>')}
- $('#sch').innerHTML=rows.join('');
- $('#sch').querySelectorAll('.clk').forEach(x=>x.onclick=()=>setDate(x.dataset.d,true));
-}
-
 function prod(days){
  const c=calc(),t=ymd(new Date()),upto=days.filter(d=>d<=t&&d>=S.start),nU=upto.length;
  const sU=upto.reduce((a,d)=>a+hrsOn(d),0),eH=upto.reduce((a,d)=>a+ecOn(d),0),chH=upto.reduce((a,d)=>a+S.cn.filter(x=>x.d===d).reduce((b,x)=>b+x.m,0),0)/60,gmH=days.reduce((a,d)=>a+(D(d).g||0),0),comps=[];
@@ -681,12 +657,11 @@ function render(){
   ['today','Today'],
   ['extra','Extracurricular'],
   ['study','Study'],
-  ['schedule','Schedule'],
   ['review','Review']
  ].map(t=>'<button data-t="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+IC[t[0]]+'"/></svg>'+t[1]+'<em></em></button>').join('');
  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;try{location.hash=tab}catch(e){}render();window.scrollTo(0,0)});
  TABS.forEach(t=>$('#v-'+t).classList.toggle('on',tab===t));
- rDateBar();rWelcome();rNow();rRtc();rTimer();rTodayLogs();rPlanToday();rExtra();rStudy();rSched();rReview();rSync();
+ rDateBar();rWelcome();rNow();rRtc();rTimer();rTodayLogs();rPlanToday();rExtra();rStudy();rReview();rSync();
 }
 
 function addLog(t,h,d){if(!t||!(h>0))return;S.log.push({d:d||ds,t,h:Math.round(h*100)/100,ts:Date.now()+Math.random()});save();render()}
